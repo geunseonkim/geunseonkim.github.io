@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# 내 컴퓨터에서만 보는 사용 설명서
+GUIDE.md
