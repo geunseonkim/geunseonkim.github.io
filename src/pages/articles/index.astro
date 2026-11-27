@@ -1,0 +1,13 @@
+---
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import PostList from '../../components/PostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Layout title="글">
+	<CategoryFilter active="all" />
+	<PostList posts={posts} />
+</Layout>

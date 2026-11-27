@@ -1,0 +1,20 @@
+---
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import PostList from '../../components/PostList.astro';
+import { CATEGORIES, type CategorySlug } from '../../consts';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+	return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { label: c.label } }));
+}
+
+const category = Astro.params.category as CategorySlug;
+const { label } = Astro.props;
+const posts = await getPosts(category);
+---
+
+<Layout title={label}>
+	<CategoryFilter active={category} />
+	<PostList posts={posts} showCategory={false} />
+</Layout>

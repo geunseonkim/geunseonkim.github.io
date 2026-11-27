@@ -1,0 +1,199 @@
+---
+import { SHOW, SITE } from '../consts';
+import Layout from '../layouts/Layout.astro';
+
+// TODO: 아래 내용을 내 이력으로 채우기
+const experiences = [
+	{
+		period: '2026.03 – 현재',
+		title: '[회사 / 활동 이름]',
+		role: '[역할]',
+		items: ['[무엇을 했고 어떤 결과가 있었는지]', '[문제를 어떻게 정의하고 해결했는지]'],
+	},
+];
+
+const projects = [
+	{
+		name: '[프로젝트 이름]',
+		period: '2026.10 – 2026.11',
+		summary: '[한 줄 소개]',
+		stack: ['TypeScript', 'React'],
+		items: ['[맡은 부분과 판단 과정]', '[결과 / 배운 점]'],
+		link: '',
+	},
+];
+
+const skills = ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Astro'];
+
+// 보이기/숨기기는 src/consts.ts 의 SHOW 에서 정한다
+const SHOW_RESUME = SHOW.resume;
+---
+
+<Layout title="나" description={`${SITE.author}에 대해`}>
+	{SHOW.about ? (
+	<>
+	<section class="intro">
+		<div class="bio">
+			<p>안녕하세요. 새로운 것을 배우고 알아가는 걸 좋아하는 개발자입니다.</p>
+			<p>저는 어디서든 꽤 잘 적응하는 편입니다. 주변 사람들과도 금방 친해지고, 함께 있으면 편안하고 밝은 분위기가 만들어진다는 이야기를 자주 들어요. 신기하게도 초등학생 때부터 지금까지 꾸준히 듣는 말입니다. 카멜레온 같다는 표현도 꽤 좋아합니다. 어디에 던져놔도 나름 잘 살아남는 것 같아요.</p>
+			<p>요즘 개발하면서는 설계와 판단에 관심이 많아졌습니다. 단순히 기능을 구현하는 것에서 그치지 않고, 왜 이렇게 만들어야 하는지, 다른 방법은 없는지 자주 생각합니다. 최근에는 모니터링이나 부하 테스트를 하면서 시스템의 한계를 직접 확인하고 있어요. 예측할 수 있는 상황에는 어떻게 대비할지, 예상하지 못한 변수가 생기면 어떻게 대처할지. 생각보다 고민할 게 참 많더라고요.</p>
+			<p>새로운 지식을 배우는 것도 좋아하고, 다른 사람과 함께 고민하는 것도 좋아합니다. 혼자서는 생각하지 못했던 부분을 누군가의 질문 하나로 깨닫기도 하니까요. 그래서 짝 설계나 코드 리뷰처럼 서로 생각을 주고받는 시간을 좋아합니다.</p>
+			<p>개발 외에는 등산과 근력 운동을 좋아하고, 책도 즐겨 읽습니다. 아파트 11층에 살고 있는데, 집에 갈 때면 웬만하면 계단을 이용해요. 굳이 힘든 길을 택하는 걸 보면 체력 쓰는 걸 꽤 좋아하나 봅니다. 등산도 처음에는 제 체력이 어디까지 버틸 수 있을지 궁금해서 시작했는데, 몇 번 정상에 오르고 나니 그 성취감이 좋아 계속 찾게 됐습니다. 책은 주로 한국 SF 소설을 읽고, 단편보다는 장편을 선호해요. 짧은 이야기 여러 편을 읽는 것보다 하나의 이야기를 길게 즐기는 쪽이 더 좋습니다.</p>
+			<p>이 블로그에는 개발하면서 새롭게 알게 된 것들, 해결하기까지 고민했던 문제들, 그리고 가끔은 개발과 별 상관없는 이야기도 기록해 보려고 합니다. 아직 배울 것도 궁금한 것도 많으니 천천히 기록해 보겠습니다.</p>
+		</div>
+	</section>
+
+	<!-- 이력을 숨긴 동안에는 연락처를 소개글 아래에 따로 보여준다 -->
+	{!SHOW_RESUME && (
+		<div class="contact contact-solo">
+			<a class="text-link" href={`mailto:${SITE.email}`}>Email</a>
+			<a class="text-link" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+		</div>
+	)}
+
+	<!-- 여기부터 이력: 굵은 선 + 제목으로 소개글과 구분. SHOW_RESUME이 false면 숨김 -->
+	{SHOW_RESUME && (
+		<>
+		<div class="resume-head">
+			<h2 class="resume-title">이력</h2>
+			<div class="contact">
+				<a class="text-link" href={`mailto:${SITE.email}`}>Email</a>
+				<a class="text-link" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+			</div>
+		</div>
+
+		<section>
+			<h2>경험</h2>
+			{experiences.map((exp) => (
+				<div class="item">
+					<div class="item-head">
+						<strong>{exp.title}</strong>
+						<span class="period">{exp.period}</span>
+					</div>
+					<p class="sub">{exp.role}</p>
+					<ul>{exp.items.map((item) => <li>{item}</li>)}</ul>
+				</div>
+			))}
+		</section>
+
+		<section>
+			<h2>프로젝트</h2>
+			{projects.map((p) => (
+				<div class="item">
+					<div class="item-head">
+						<strong>{p.link ? <a href={p.link} target="_blank" rel="noopener">{p.name}</a> : p.name}</strong>
+						<span class="period">{p.period}</span>
+					</div>
+					<p class="sub">{p.summary}</p>
+					<ul>{p.items.map((item) => <li>{item}</li>)}</ul>
+					<p class="stack">{p.stack.join(' · ')}</p>
+				</div>
+			))}
+		</section>
+
+		<section>
+			<h2>기술</h2>
+			<p class="skills">{skills.join(' · ')}</p>
+		</section>
+		</>
+	)}
+	</>
+	) : (
+		// "나" 페이지를 숨긴 동안 (메뉴에는 없지만 주소로 직접 들어온 경우)
+		<p class="soon">준비 중이에요.</p>
+	)}
+</Layout>
+
+<style>
+	section {
+		margin-bottom: 3.5rem;
+	}
+	/* 이름은 로고에 있으니 제목 없이 소개글로 바로 시작. 홈처럼 헤더와 조금 더 띄움 */
+	.intro {
+		padding-top: 0.5rem;
+	}
+	.bio p:last-child {
+		margin-bottom: 0;
+	}
+	.bio p {
+		margin: 0 0 0.75rem;
+	}
+	/* 이력 묶음의 시작: 위를 크게 띄우고 굵은 선 */
+	.resume-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin: 4.5rem 0 2.25rem;
+		padding-top: 0.75rem;
+		border-top: 2px solid var(--text);
+	}
+	.resume-title {
+		margin: 0;
+		padding: 0;
+		border: none;
+		font-size: 1.25rem;
+	}
+	.contact {
+		display: flex;
+		gap: 1rem;
+		font-size: 0.9375rem;
+	}
+	.soon {
+		margin: 0;
+		padding-top: 0.5rem;
+		color: var(--text-sub);
+	}
+	/* 소개글 바로 아래에 붙을 때 */
+	.intro + .contact-solo {
+		margin-top: -2rem;
+	}
+	/* 소개글도 숨겼을 때: 헤더 아래에서 바로 시작 */
+	.contact-solo {
+		padding-top: 0.5rem;
+	}
+	/* 이력 안의 소제목 (경험, 프로젝트, 기술) */
+	h2 {
+		margin: 0 0 1.25rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--border);
+		font-size: 1rem;
+	}
+	.item + .item {
+		margin-top: 2rem;
+	}
+	.item-head {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.item-head a {
+		color: inherit;
+	}
+	.item-head a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+	}
+	.period,
+	.sub,
+	.stack {
+		color: var(--text-sub);
+		font-size: 0.875rem;
+	}
+	.period {
+		flex-shrink: 0;
+		font-variant-numeric: tabular-nums;
+	}
+	.sub {
+		margin: 0.125rem 0 0.5rem;
+	}
+	ul {
+		margin: 0;
+		padding-left: 1.25rem;
+	}
+	.stack {
+		margin: 0.5rem 0 0;
+	}
+	.skills {
+		margin: 0;
+	}
+</style>

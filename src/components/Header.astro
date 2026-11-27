@@ -1,0 +1,127 @@
+---
+import { SHOW, SITE } from '../consts';
+
+const path = Astro.url.pathname;
+const nav = [
+	{ href: '/', label: '홈', title: '홈', active: path === '/' },
+	{ href: '/articles/', label: '글', title: '글 목록', active: path.startsWith('/articles') || path.startsWith('/posts') },
+	{ href: '/about/', label: '나', title: '나에 대해', active: path.startsWith('/about') },
+].filter((item) => item.href !== '/about/' || SHOW.about); // "나" 페이지를 숨기면 메뉴에서도 뺀다
+---
+
+<header class="header">
+	<a class="logo" href="/">{SITE.title}</a>
+	<nav>
+		{nav.map((item) => (
+			<a
+				href={item.href}
+				title={item.title}
+				class:list={{ active: item.active }}
+				aria-current={item.active ? 'page' : undefined}
+			>
+				{item.label}
+			</a>
+		))}
+		<button id="theme-toggle" type="button" aria-label="다크모드 전환">
+			<svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+			<svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+		</button>
+	</nav>
+</header>
+
+<script>
+	// 테마를 바꿀 때만 잠깐 .theme-transition을 붙여서 색이 서서히 바뀌게 한다.
+	// (항상 켜두면 첫 로딩이나 hover까지 느려지므로)
+	let transitionTimer: number | undefined;
+
+	document.getElementById('theme-toggle')?.addEventListener('click', () => {
+		const root = document.documentElement;
+		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+
+		root.classList.add('theme-transition');
+		window.clearTimeout(transitionTimer);
+		transitionTimer = window.setTimeout(() => root.classList.remove('theme-transition'), 500);
+
+		root.dataset.theme = next;
+		localStorage.setItem('theme', next);
+	});
+</script>
+
+<style>
+	.header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 2rem 0 2.25rem;
+	}
+	.logo {
+		font-weight: 700;
+		font-size: 1.125rem;
+		color: var(--text);
+		text-decoration: none;
+	}
+	/* 이름 끝에 벽돌색 커서 _ (깜빡이지 않음, 화면 읽기 프로그램은 읽지 않음) */
+	.logo::after {
+		content: '_' / '';
+		margin-left: 0.0625rem;
+		color: var(--accent);
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+	nav a {
+		position: relative;
+		color: var(--text-sub);
+		text-decoration: none;
+		transition: color 0.15s;
+	}
+	/* 지금 페이지만 [글]처럼 대괄호 — 카테고리 필터와 같은 방식.
+	   괄호는 글자 바깥에 띄워서 자리를 차지하지 않게 */
+	nav a::before,
+	nav a::after {
+		position: absolute;
+		visibility: hidden;
+	}
+	nav a::before {
+		content: '[';
+		right: calc(100% + 0.125rem);
+	}
+	nav a::after {
+		content: ']';
+		left: calc(100% + 0.125rem);
+	}
+	nav a.active::before,
+	nav a.active::after {
+		visibility: visible;
+	}
+	nav a:hover,
+	nav a.active {
+		color: var(--text);
+	}
+	nav a.active {
+		font-weight: 600;
+	}
+	button {
+		display: grid;
+		place-items: center;
+		padding: 0.25rem;
+		border: none;
+		background: none;
+		color: var(--text-sub);
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--text);
+	}
+	.icon-sun {
+		display: none;
+	}
+	:global([data-theme='dark']) .icon-sun {
+		display: block;
+	}
+	:global([data-theme='dark']) .icon-moon {
+		display: none;
+	}
+</style>

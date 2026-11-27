@@ -1,0 +1,77 @@
+---
+import { categoryLabel } from '../consts';
+import { formatDate, type Post } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+	showCategory?: boolean;
+	/** true면 줄 간격을 더 좁힌다 (홈의 최근 글용, 홈 소개글 간격과 맞춤) */
+	compact?: boolean;
+}
+
+const { posts, showCategory = true, compact = false } = Astro.props;
+---
+
+{posts.length === 0 ? (
+	<p class="empty">아직 글이 없어요.</p>
+) : (
+	<ul class:list={{ compact }}>
+		{posts.map((post) => (
+			<li>
+				<a href={`/posts/${post.id}/`}>
+					<span>
+						{showCategory && <span class="category">{categoryLabel(post.data.category)}</span>}
+						<span class="title">{post.data.title}</span>
+					</span>
+					<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+				</a>
+			</li>
+		))}
+	</ul>
+)}
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		/* 촘촘하지만 긴 목록도 훑기 편한 줄 간격 (한 줄 약 34px) */
+		padding: 0.25rem 0;
+		line-height: 1.6;
+		color: var(--text);
+		text-decoration: none;
+	}
+	/* 홈 최근 글: 한 줄 약 29px */
+	.compact a {
+		padding: 0.15rem 0;
+		line-height: 1.5;
+	}
+	a:hover .title {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 3px;
+	}
+	.title {
+		transition: color 0.15s;
+	}
+	.category {
+		margin-right: 0.5rem;
+		color: var(--text-sub);
+		font-size: 0.875rem;
+	}
+	time {
+		flex-shrink: 0;
+		color: var(--text-sub);
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.empty {
+		color: var(--text-sub);
+	}
+</style>

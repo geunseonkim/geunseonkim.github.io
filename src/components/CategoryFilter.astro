@@ -1,0 +1,62 @@
+---
+import { CATEGORIES, type CategorySlug } from '../consts';
+
+interface Props {
+	active: CategorySlug | 'all';
+}
+
+const { active } = Astro.props;
+const items = [{ slug: 'all', label: '전체', href: '/articles/' }].concat(
+	CATEGORIES.map((c) => ({ slug: c.slug, label: c.label, href: `/articles/${c.slug}/` })),
+);
+---
+
+<nav aria-label="카테고리">
+	{items.map((item) => (
+		<a href={item.href} class:list={{ active: item.slug === active }} aria-current={item.slug === active ? 'page' : undefined}>
+			{item.label}
+		</a>
+	))}
+</nav>
+
+<style>
+	/* [전체]  회고  스터디  생각 — 선택된 것만 대괄호 */
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.125rem;
+		margin-bottom: 1rem;
+		font-size: 0.9375rem;
+	}
+	a {
+		position: relative;
+		color: var(--text-sub);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--text);
+	}
+	/* 괄호는 글자 바깥에 띄워서 자리를 차지하지 않게 → 선택이 바뀌어도 글자 위치가 그대로 */
+	a::before,
+	a::after {
+		position: absolute;
+		visibility: hidden;
+	}
+	a::before {
+		content: '[';
+		right: calc(100% + 0.125rem);
+	}
+	a::after {
+		content: ']';
+		left: calc(100% + 0.125rem);
+	}
+	a.active {
+		color: var(--text);
+		font-weight: 600;
+	}
+	a.active::before,
+	a.active::after {
+		visibility: visible;
+	}
+</style>

@@ -1,0 +1,227 @@
+/* ───────── 색상 (라이트 / 다크) ───────── */
+/* jbee.io 라이트모드 색 기반: 완전 흰색 대신 살짝 회색 배경 + 진회색 글자 */
+:root {
+	--bg: #f8f9fa;
+	--text: #343a40;
+	--text-sub: #6c757d;
+	--border: #dee2e6;
+	--accent: #b04a2f; /* 벽돌색: 링크에만 아껴 쓰는 포인트 색 */
+	--code-bg: #e9ecef;
+	--max-width: 640px; /* 좌우 패딩 포함. 실제 글 영역은 약 600px */
+	color-scheme: light;
+}
+
+/* jbee.io 다크모드 색 기반. 글자만 완전 흰색 대신 살짝 낮춰서 눈부심을 줄임 */
+[data-theme='dark'] {
+	--bg: #212529;
+	--text: #e9ecef;
+	--text-sub: #adb5bd;
+	--border: #343a40;
+	--accent: #f0a184;
+	--code-bg: #343a40;
+	color-scheme: dark;
+}
+
+/* 테마 전환 시 0.4초 동안 색이 서서히 바뀜 (Header.astro에서 잠깐 붙였다 뗌) */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+	transition:
+		background-color 0.4s ease,
+		color 0.4s ease,
+		border-color 0.4s ease,
+		fill 0.4s ease,
+		stroke 0.4s ease !important;
+}
+
+/* "동작 줄이기"를 켠 사람에게는 바로 바뀌게 */
+@media (prefers-reduced-motion: reduce) {
+	.theme-transition,
+	.theme-transition *,
+	.theme-transition *::before,
+	.theme-transition *::after {
+		transition: none !important;
+	}
+}
+
+/* ───────── 기본 ───────── */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	color: var(--text);
+	font-family:
+		'Pretendard Variable',
+		Pretendard,
+		-apple-system,
+		BlinkMacSystemFont,
+		system-ui,
+		sans-serif;
+	font-size: 16px;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+	word-break: keep-all;
+}
+
+body {
+	margin: 0;
+}
+
+/* 글이 적은 페이지에서도 푸터가 화면 맨 아래에 붙도록 */
+.container {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+.container > main {
+	flex: 1;
+}
+
+/* 링크: 벽돌색. 마우스를 올리면 밑줄 */
+a {
+	color: var(--accent);
+	text-decoration: none;
+	text-underline-offset: 3px;
+}
+
+.prose a:hover {
+	text-decoration: underline;
+}
+
+/* 더보기 같은 이동 링크: 글 목록 제목처럼 평소엔 본문색, 마우스를 올리면 벽돌색 밑줄 */
+a.text-link {
+	color: var(--text);
+}
+
+a.text-link:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.35;
+	letter-spacing: -0.02em;
+}
+
+.section-title {
+	margin: 0 0 0.5rem;
+	color: var(--text-sub);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+/* ───────── 글 본문 ───────── */
+.prose {
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
+.prose h2 {
+	margin: 2.25rem 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.prose h3 {
+	margin: 1.75rem 0 0.375rem;
+	font-size: 1.075rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+	margin: 0 0 1rem;
+}
+
+.prose li + li {
+	margin-top: 0.125rem;
+}
+
+.prose img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 1.5rem auto;
+	border-radius: 8px;
+}
+
+.prose blockquote {
+	margin: 1rem 0;
+	padding: 0.125rem 1rem;
+	border-left: 3px solid var(--border);
+	color: var(--text-sub);
+}
+
+.prose hr {
+	margin: 2rem 0;
+	border: none;
+	border-top: 1px solid var(--border);
+}
+
+.prose table {
+	width: 100%;
+	margin: 1.25rem 0;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+}
+
+.prose th,
+.prose td {
+	padding: 0.375rem 0.625rem;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+}
+
+/* 인라인 코드 */
+.prose :not(pre) > code {
+	padding: 0.15em 0.4em;
+	border-radius: 4px;
+	background: var(--code-bg);
+	font-size: 0.875em;
+}
+
+/* 코드 블록 */
+.prose pre {
+	margin: 1.25rem 0;
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	overflow-x: auto;
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
+code,
+pre {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Shiki 다크 테마 전환 */
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+	color: var(--shiki-dark) !important;
+	background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Mermaid 다이어그램 */
+.mermaid-diagram {
+	display: flex;
+	justify-content: center;
+	margin: 1.5rem 0;
+	overflow-x: auto;
+}
+
+.mermaid-diagram:not(:has(svg)) {
+	min-height: 4rem;
+}
