@@ -1,3 +1,1 @@
-# geunseonkim.github.io
-
-https://geunseonkim.github.io
+배우고 깨달은 것들을 적어두는 곳.
